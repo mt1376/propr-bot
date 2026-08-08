@@ -314,10 +314,13 @@ def open_position(asset: str, side: str, sl: str, tp: str, tp2: str | None = Non
             raise RuntimeError(f"{code} {json.dumps(res)}")
         result = res.get("data", [])
 
-    return {"equity": equity, "risk_amt": risk_amt, "ref": ref, "qty": qty_d,
-            "payload": payload, "result": result, "account_id": account_id,
-            "margin_note": margin_note, "applied_lev": applied_lev,
-            "dry": dry, "base_url": base_url}
+    out = {"ref": ref, "qty": qty_d, "payload": payload, "result": result,
+           "account_id": account_id, "margin_note": margin_note,
+           "applied_lev": applied_lev, "dry": dry, "base_url": base_url}
+    if risk is not None:
+        out["equity"] = equity
+        out["risk_amt"] = risk_amt
+    return out
 
 
 def watch_and_open(asset: str, side: str, trigger: str, trigger_dir: str,
@@ -381,8 +384,11 @@ def main():
     if o.get("margin_note"):
         print(o["margin_note"])
 
-    print(f"SIZING  equity={o['equity']} risk%={args.risk} risk_amt={o['risk_amt']} "
-          f"ref_price={o['ref']} qty={o['qty']} notional={o['qty'] * o['ref']}")
+    if "equity" in o:
+        print(f"SIZING  equity={o['equity']} risk%={args.risk} risk_amt={o['risk_amt']} "
+              f"ref_price={o['ref']} qty={o['qty']} notional={o['qty'] * o['ref']}")
+    else:
+        print(f"SIZING  ref_price={o['ref']} qty={o['qty']} notional={o['qty'] * o['ref']}")
     print(json.dumps(o["payload"], indent=2))
     if o["dry"]:
         print("\n[DRY RUN - nothing sent]")

@@ -205,7 +205,7 @@ def open_position(asset: str, side: str, sl: str, tp: str, tp2: str | None = Non
     load_env()
     base_url = "https://api.beta.propr.xyz/v1" if beta else "https://api.propr.xyz/v1"
     api_key = api_key or os.environ.get("PROPR_API_KEY", "")
-    if not api_key:
+    if not api_key and not dry:
         raise RuntimeError("PROPR_API_KEY not set (or pass --equity for dry runs)")
 
     asset = canonical_asset(asset)  # HIP-3 -> 'xyz:' prefix (orders require it)

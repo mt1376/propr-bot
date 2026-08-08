@@ -1,0 +1,4 @@
+# Telegram bot framework (propr_bot.py). propr_entry.py is stdlib-only
+# (urllib, argparse, decimal) and has no third-party dependencies.
+# python-dotenv is NOT required: both scripts load .env themselves.
+aiogram>=3.30

@@ -1,0 +1,18 @@
+# Secrets — never commit
+.env
+
+# Runtime state
+bot.pid
+bot_autostart.log
+triggers.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Build / tooling
+dist/
+build/
+node_modules/

@@ -10,7 +10,7 @@ Hyperliquid's public price feed. The core (`propr_entry.py`) is stdlib-only.
 
 ## Demo
 
-<video src="assets/propr-promo.mp4" controls width="720"></video>
+![propr-bot promo](assets/propr-promo.mp4)
 
 A 15-second monochrome showreel: risk-first sizing, atomic SL/TP brackets,
 2-second price triggers, 24/7 self-healing daemon — rendered with

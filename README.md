@@ -10,11 +10,11 @@ Hyperliquid's public price feed. The core (`propr_entry.py`) is stdlib-only.
 
 ## Demo
 
-![propr-bot promo](assets/propr-promo.mp4)
+[![propr-bot promo](assets/propr-promo-poster.png)](assets/propr-promo.mp4)
 
-A 15-second monochrome showreel: risk-first sizing, atomic SL/TP brackets,
-2-second price triggers, 24/7 self-healing daemon — rendered with
-[Remotion](https://www.remotion.dev).
+Click the poster to play the 15-second monochrome showreel: risk-first sizing,
+atomic SL/TP brackets, 2-second price triggers, 24/7 self-healing daemon —
+rendered with [Remotion](https://www.remotion.dev).
 
 > ⚠️ **Trading with real money is risky.** This software is provided as-is
 > for educational purposes. You are solely responsible for your trades.

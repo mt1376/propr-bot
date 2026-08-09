@@ -85,6 +85,13 @@ python propr_bot.py            # Telegram bot + notification engine
 python propr_bot.py --engine-only   # headless: notifications to stdout, no Telegram
 ```
 
+> **Running it as a daemon/service (systemd, Task Scheduler, cron)?** Always
+> launch the **venv's** `pythonw.exe`/`python` (`.venv\Scripts\pythonw.exe` on
+> Windows) — never a bare system interpreter. Services run in a clean
+> environment without your shell's `PYTHONPATH`, so a package that "imports
+> fine in your terminal" can be invisible to the daemon. `scripts/` has a
+> ready-made single-instance launcher + 5-minute watchdog for Windows.
+
 ### 4. Run the CLI
 
 ```bash
